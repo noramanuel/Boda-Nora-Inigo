@@ -86,14 +86,24 @@
   .gracias .filete{font-size:20px}
   .prueba{font-size:14px !important; color:#9b2c2c; font-style:italic}
 
-  /* ===== MÓVIL EN VERTICAL: el libro abierto se muestra girado 90º (se gira el móvil, igual que la invitación) ===== */
-  @media (max-aspect-ratio:1/1) and (max-width:700px){
-    html,body{height:100%; overflow:hidden}
-    body{display:block; padding:0; min-height:0}
-    form{position:fixed; left:50%; top:50%; width:100vh; width:100dvh; height:100vw; margin:-50vw 0 0 -50vh; margin-left:calc(-50dvh); rotate:90deg; padding:4px; justify-content:center}
-    .libro{width:min(99%,calc((100vw - 34px)*1.541))}
-    .volver{margin-top:2px; font-size:13px}
-    .gracias{width:min(92%,620px); min-height:0; height:calc(100vw - 40px)}
+  /* ===== MÓVIL EN VERTICAL: una sola página con todas las preguntas (teclado normal, scroll) ===== */
+  @media (max-width:899px) and (max-aspect-ratio:1/1), (max-width:559px){
+    body{display:block; padding:8px 0 14px; min-height:100svh}
+    form{display:block}
+    .libro{
+      --W:min(calc(100vw - 16px),560px); --u:11.4px;
+      aspect-ratio:auto; width:var(--W); margin:0 auto; background:none; container-type:normal;
+      display:flex; flex-direction:column; gap:14px; 
+      border:solid transparent; border-width:calc(330/701*var(--W)) 0 calc(560/701*var(--W)) 0; padding-left:calc(.135*var(--W)); padding-right:calc(.135*var(--W));
+      border-image:url("pagina_alta.webp") 330 0 560 0 fill / calc(330/701*var(--W)) 0 calc(560/701*var(--W)) 0 stretch;
+      filter:drop-shadow(0 8px 14px rgba(110,70,50,.28));
+    }
+    .pagina{position:relative; left:auto !important; top:auto !important; width:100%; height:auto !important; gap:12px; padding:0}
+    #pL{margin-top:calc(-200/701*var(--W))}
+    #pR{margin-top:4px}
+    .enviar{width:100%}
+    .nombres{font-size:32px}
+    .volver{display:inline-block}
   }
 
   /* móvil girado (poca altura): el libro usa toda la pantalla */
@@ -148,12 +158,12 @@
           <select id="nAcomp"><option value="0">No, voy sin acompañante</option><option value="1">Sí, con 1 acompañante</option></select></div>
       </div>
       <div class="bloque" id="bAcomp">
-        <div class="c"><label>Nombre y apellidos <span class="op-t">(si vas con acompañante)</span></label><input class="nom" type="text"></div>
+        <div class="c"><label>Nombre y apellidos del acompañante</label><input class="nom" type="text"></div>
         <div class="par">
-          <div class="c"><label>Menú</label><select class="menu"></select></div>
-          <div class="c"><label>Autobús</label><select class="bus"></select></div>
+          <div class="c"><label>Menú del acompañante</label><select class="menu"></select></div>
+          <div class="c"><label>Autobús del acompañante</label><select class="bus"></select></div>
         </div>
-        <div class="c al"><label>Alergias o intolerancias <span class="op-t">(si no tiene, en blanco)</span></label><input class="alerg" type="text"></div>
+        <div class="c al"><label>Alergias del acompañante <span class="op-t">(si no tiene, en blanco)</span></label><input class="alerg" type="text"></div>
       </div>
 
       <div class="bloque" id="bContacto">
