@@ -51,7 +51,7 @@
   .c.al > label{font-size:calc(var(--u)*1.45); color:#4a3410; text-shadow:0 0 2px #fbf3df,0 0 4px #fbf3df,0 0 6px #fbf3df,0 0 9px #fbf3df,0 0 12px #fbf3df}
   .c.al > label .op-t{font-size:.8em}
   .op-t{font-weight:600; font-style:italic}
-  .par{display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--u)*.7)}
+  .par{display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--u)*.7); align-items:end}
   input[type=text],input[type=tel],input[type=email],select,textarea{
     width:100%; font:inherit; font-weight:600; font-size:calc(var(--u)*1.45); color:var(--ink); background:rgba(255,252,243,.88);
     border:1px solid rgba(181,135,57,.7); border-radius:calc(var(--u)*.6); padding:calc(var(--u)*.45) calc(var(--u)*.8); outline:none;
@@ -76,7 +76,7 @@
 
   /* ===== gracias ===== */
   .gracias{
-    width:min(94vw,560px); min-height:min(70svh,520px); container-type:inline-size;
+    --u:12px; margin:0 auto; width:min(94vw,560px); min-height:min(70svh,520px); container-type:inline-size;
     border:solid transparent; border-width:15cqw 11cqw 17cqw 11cqw;
     border-image:url("pag_flores.webp") 190 220 330 215 fill / 15cqw 11cqw 17cqw 11cqw stretch;
     display:flex; flex-direction:column; justify-content:center; text-align:center; filter:drop-shadow(0 8px 14px rgba(110,70,50,.25));
@@ -103,7 +103,8 @@
     #pR{margin-top:4px}
     .enviar{width:100%}
     .nombres{font-size:32px}
-    .volver{display:inline-block}
+    .volver{display:block; width:max-content; margin:10px auto 0}
+    .gracias{min-height:min(78svh,560px)}
   }
 
   /* móvil girado (poca altura): el libro usa toda la pantalla */
