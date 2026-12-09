@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirma tu asistencia · Nora e Iñigo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@500;600&display=swap">
+<style>
+  :root{ --bg:#e9d9cf; --ink:#4b392d; --gold:#b58739; --gold-d:#8a6a2f; }
+  *{box-sizing:border-box}
+  html{background:var(--bg); -webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100vh; min-height:100svh; color:var(--ink);
+    background:radial-gradient(ellipse at 50% 40%, #f1e4da, var(--bg) 70%);
+    font-family:"Cormorant Garamond",Georgia,serif; font-weight:700;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px 8px 18px;
+  }
+  form{width:100%; display:flex; flex-direction:column; align-items:center}
+
+  /* ===== LIBRO (escritorio): dos páginas sobre el libro abierto ===== */
+  .libro{
+    --u:1.1cqw;
+    position:relative; width:min(96vw,1180px,calc((100svh - 118px)*1.541)); aspect-ratio:1557/1010;
+    background:url("libro_base.webp") center/100% 100% no-repeat; container-type:inline-size;
+  }
+  .slot{position:absolute; top:1.98%; width:42.45%; height:92.07%}
+  .slot.L{left:7.71%} .slot.R{left:50.48%}
+  .pg{position:absolute; left:11.5%; right:11%; top:14.5%; height:42%; display:flex; flex-direction:column; gap:calc(var(--u)*.55)}
+
+  /* ===== tipografía y campos (todo escala con --u) ===== */
+  .tit{display:flex; align-items:center; gap:calc(var(--u)*.9); margin:0 0 calc(var(--u)*.2); font-size:calc(var(--u)*1.45); letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; line-height:1.1; justify-content:center; text-align:center}
+  .tit::before,.tit::after{content:""; flex:1; max-width:22%; height:1px; background:var(--gold); opacity:.8}
+  .c{display:block}
+  .c > label,.c > .lb{display:block; font-size:calc(var(--u)*1.28); letter-spacing:.035em; color:var(--gold-d); margin:0 0 calc(var(--u)*.22); line-height:1.15; font-weight:700}
+  .op-t{font-weight:600; font-style:italic}
+  .par{display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--u)*.8)}
+  input[type=text],input[type=tel],input[type=email],select,textarea{
+    width:100%; font:inherit; font-weight:600; font-size:calc(var(--u)*1.55); color:var(--ink); background:rgba(255,252,243,.6);
+    border:1px solid rgba(181,135,57,.7); border-radius:calc(var(--u)*.7); padding:calc(var(--u)*.55) calc(var(--u)*.9); outline:none;
+    appearance:none; -webkit-appearance:none; min-width:0;
+  }
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--gold-d) 50%),linear-gradient(135deg,var(--gold-d) 50%,transparent 50%); background-position:calc(100% - 1.6em) 55%,calc(100% - 1.1em) 55%; background-size:.45em .45em,.45em .45em; background-repeat:no-repeat; padding-right:2.2em; text-overflow:ellipsis}
+  textarea{resize:none; height:calc(var(--u)*8.6)}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold-d); box-shadow:0 0 0 3px rgba(201,160,79,.3)}
+  .dos-op{display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--u)*.8)}
+  .op{margin:0 !important; cursor:pointer; display:block}
+  .op input{position:absolute; opacity:0; pointer-events:none}
+  .op span{display:block; text-align:center; font-size:calc(var(--u)*1.4); font-weight:700; letter-spacing:.01em; line-height:1.1; padding:calc(var(--u)*.75) calc(var(--u)*.4); border:1px solid rgba(181,135,57,.7); border-radius:calc(var(--u)*.7); background:rgba(255,252,243,.55); color:var(--ink)}
+  .op input:checked + span{background:var(--gold); color:#fff8e6; border-color:var(--gold-d)}
+  .op input:focus-visible + span{box-shadow:0 0 0 3px rgba(201,160,79,.4)}
+
+  /* portada de la 1ª página */
+  .cabeza{text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; height:100%; padding-top:calc(var(--u)*.2)}
+  .nombres{margin:0; font-size:calc(var(--u)*3.2); letter-spacing:.07em; line-height:1.05; color:var(--gold); text-transform:uppercase; font-weight:700; text-shadow:0 1px 0 rgba(255,246,226,.9)}
+  .nombres i{font-family:"Dancing Script",cursive; font-style:normal; font-weight:600; font-size:.85em; letter-spacing:0; text-transform:none; padding:0 .06em}
+  .cabeza h1{margin:calc(var(--u)*.7) 0 0; font-size:calc(var(--u)*1.55); letter-spacing:.2em; text-transform:uppercase; color:var(--gold-d); font-weight:700}
+  .filete{display:flex; align-items:center; gap:calc(var(--u)*.8); width:60%; margin:calc(var(--u)*.6) auto calc(var(--u)*.5); color:var(--gold); font-size:calc(var(--u)*1.7); line-height:1}
+  .filete::before,.filete::after{content:""; flex:1; height:1px; background:var(--gold)}
+  .sub{margin:0; font-size:calc(var(--u)*1.5); line-height:1.25; letter-spacing:.03em; color:var(--ink); font-weight:700}
+
+  /* botón enviar y mensajes */
+  .enviar{display:block; width:100%; margin-top:calc(var(--u)*.4); padding:calc(var(--u)*.85) 0; border:0; border-radius:999px; cursor:pointer; font:inherit; font-weight:700; font-size:calc(var(--u)*1.6); letter-spacing:.12em; text-transform:uppercase; color:#fff8e6; background:linear-gradient(#cfa24f,#a9762a); box-shadow:0 3px 8px rgba(90,60,20,.35), inset 0 1px 0 rgba(255,255,255,.4)}
+  .enviar:disabled{opacity:.6; cursor:wait}
+  .gracias{text-align:center; justify-content:flex-start}
+  .gracias .nombres{font-size:calc(var(--u)*2.6)}
+  .gracias p{margin:calc(var(--u)*.6) 0 0; font-size:calc(var(--u)*1.7); line-height:1.3; font-weight:700}
+  .prueba{font-size:calc(var(--u)*1.2) !important; color:#9b2c2c; font-style:italic}
+  .error{min-height:1.5em; margin:6px 0 0; color:#9b2c2c; font-weight:700; text-align:center; font-size:17px; max-width:92vw}
+  .trampa{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+  #bin{display:none}
+
+  /* flechas de flor (como en la invitación) */
+  .nav{display:flex; gap:26px; margin-top:4px; align-items:center; min-height:58px}
+  .nav button{width:56px; height:56px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .nav button:disabled{opacity:.35; cursor:default}
+  .nav .flw{width:100%; height:100%; filter:drop-shadow(0 3px 5px rgba(130,70,70,.35)); transition:transform .15s}
+  .nav button:not(:disabled):hover .flw{transform:scale(1.07) rotate(8deg)}
+  .nav .vn{fill:none; stroke:#d6838d; stroke-width:.7}
+  .nav .oculto{visibility:hidden}
+  .volver{margin-top:6px; color:var(--gold-d); font-size:17px; letter-spacing:.04em; text-decoration:none; border-bottom:1px solid rgba(138,106,47,.5)}
+
+  /* ===== MÓVIL: una página cada vez, con las flores y el castillo del libro ===== */
+  @media (max-width:899px){
+    .libro{--u:3.1cqw; width:min(94vw,500px); aspect-ratio:auto; background:none; container-type:normal}
+    .slot{position:relative; left:auto !important; top:auto; width:100%; height:auto; container-type:inline-size}
+    .slot.R{display:none}
+    .pg{
+      position:relative; left:auto; right:auto; top:auto; height:auto; min-height:calc(100cqw*1.42);
+      border:solid transparent;
+      border-width:calc(150/661*100cqw) calc(40/661*100cqw) calc(560/661*100cqw) calc(40/661*100cqw);
+      border-image:var(--art) 150 40 560 40 fill / calc(150/661*100cqw) calc(40/661*100cqw) calc(560/661*100cqw) calc(40/661*100cqw) stretch;
+      padding:0 6cqw 0 7.5cqw; gap:calc(var(--u)*.9);
+      filter:drop-shadow(0 8px 14px rgba(110,70,50,.28));
+    }
+    .pg[data-lado="l"]{--art:url("pagina_izq.webp")} .pg[data-lado="r"]{--art:url("pagina_der.webp")}
+    .pg{margin-top:calc(-24/661*100cqw)}
+    input[type=text],input[type=tel],input[type=email],select,textarea{font-size:max(16px,calc(var(--u)*1.55))}
+    .tit{font-size:calc(var(--u)*1.55)}
+    .par{grid-template-columns:1fr; gap:calc(var(--u)*.9)}
+    .dos-op{grid-template-columns:1fr; gap:calc(var(--u)*.8)}
+    .op span{padding:calc(var(--u)*.9) calc(var(--u)*.4)}
+    .cabeza{height:auto}
+    .gracias{min-height:calc(100cqw*1.1)}
+  }
+</style>
+</head>
+<body>
+<form id="f" novalidate autocomplete="on">
+  <div class="trampa" aria-hidden="true"><label>No rellenar<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+
+  <div class="libro" id="libro">
+    <div class="slot L" id="slotL"></div>
+    <div class="slot R" id="slotR"></div>
+  </div>
+  <p class="error" id="error" role="alert"></p>
+  <div class="nav" id="nav"></div>
+  <a class="volver" href="./">← Volver a la invitación</a>
+
+  <div id="bin">
+    <!-- 1. portada -->
+    <section class="pg" data-k="intro">
+      <div class="cabeza">
+        <p class="nombres">Nora <i>e</i> Iñigo</p>
+        <h1>Confirma tu asistencia</h1>
+        <div class="filete">♡</div>
+        <p class="sub">Sábado, 4 de septiembre de 2027</p>
+        <p class="sub">Castillo de Arteaga, Vizcaya</p>
+      </div>
+    </section>
+
+    <!-- 2. datos -->
+    <section class="pg" data-k="datos">
+      <h2 class="tit">Tus datos</h2>
+      <div class="c"><label for="nombre">Nombre y apellidos</label><input id="nombre" name="nombre" type="text" autocomplete="name"></div>
+      <div class="c"><span class="lb">¿Podrás acompañarnos?</span>
+        <div class="dos-op">
+          <label class="op"><input type="radio" name="asiste" value="Sí"><span>Sí, ¡allí estaré!</span></label>
+          <label class="op"><input type="radio" name="asiste" value="No"><span>Lo siento, no podré</span></label>
+        </div>
+      </div>
+      <div class="c" id="cAcomp"><label for="nAcomp">¿Vienes con acompañante?</label>
+        <select id="nAcomp"><option value="0">No, voy sin acompañante</option><option value="1">Sí, con 1 acompañante</option></select></div>
+    </section>
+
+    <!-- 3. tú -->
+    <section class="pg" data-k="tu">
+      <h2 class="tit">Tu menú</h2>
+      <div class="par">
+        <div class="c"><label>Menú</label><select class="menu"></select></div>
+        <div class="c"><label>Autobús</label><select class="bus"></select></div>
+      </div>
+      <div class="c"><label>Alergias o intolerancias <span class="op-t">(si no tienes, en blanco)</span></label><input class="alerg" type="text"></div>
+    </section>
+
+    <!-- 4. acompañante -->
+    <section class="pg" data-k="acomp">
+      <h2 class="tit">Tu acompañante</h2>
+      <div class="c"><label>Nombre y apellidos</label><input class="nom" type="text"></div>
+      <div class="par">
+        <div class="c"><label>Menú</label><select class="menu"></select></div>
+        <div class="c"><label>Autobús</label><select class="bus"></select></div>
+      </div>
+      <div class="c"><label>Alergias o intolerancias <span class="op-t">(si no tiene, en blanco)</span></label><input class="alerg" type="text"></div>
+    </section>
+
+    <!-- 5. contacto -->
+    <section class="pg" data-k="contacto">
+      <h2 class="tit">Para contactarte</h2>
+      <div class="par">
+        <div class="c"><label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="c"><label for="email">Email <span class="op-t">(opcional)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+      </div>
+      <div class="c"><label for="cancion">Una canción que no puede faltar <span class="op-t">(opcional)</span></label><input id="cancion" name="cancion" type="text"></div>
+    </section>
+
+    <!-- 6. mensaje y enviar -->
+    <section class="pg" data-k="final">
+      <h2 class="tit">Un mensaje</h2>
+      <div class="c"><label for="mensaje">Para Nora e Iñigo <span class="op-t">(opcional)</span></label><textarea id="mensaje" name="mensaje"></textarea></div>
+      <button class="enviar" id="btn" type="button">Enviar respuesta</button>
+    </section>
+
+    <!-- gracias -->
+    <section class="pg gracias" data-k="gracias">
+      <div class="cabeza">
+        <p class="nombres" id="okTitulo">¡Gracias!</p>
+        <div class="filete">♡</div>
+        <p id="okTexto"></p>
+        <p class="prueba" id="prueba" hidden>(Modo prueba: esta respuesta no se ha guardado todavía.)</p>
+      </div>
+    </section>
+  </div>
+</form>
+
+<script>
+/* 1) Pega aquí la dirección de tu Google Apps Script (termina en /exec).  */
+const ENDPOINT = "";
+
+const BUS  = ["Ida y vuelta","Solo ida","Solo vuelta","No necesito autobús"];
+const MENU = ["Normal","Vegetariano","Vegano"];
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const f = $("#f"), bin = $("#bin"), err = $("#error");
+const mq = window.matchMedia("(min-width:900px)");
+
+/* selects */
+function llena(sel, arr){ sel.innerHTML = '<option value="">Elige…</option>' + arr.map(x=>`<option>${x}</option>`).join(""); }
+$$(".menu").forEach(s=>llena(s,MENU)); $$(".bus").forEach(s=>llena(s,BUS));
+
+/* flechas de flor (mismo dibujo que la invitación) */
+const PETAL = 'M32 33C21 27 19 13 25.500 8.500C28.500 6.500 31 8.500 32 11C33 8.500 35.500 6.500 38.500 8.500C45 13 43 27 32 33Z';
+function flor(id, flecha){
+  const pet = [0,72,144,216,288].map(r=>`<g transform="rotate(${r} 32 32)"><path d="${PETAL}"/><path class="vn" d="M32 27C32 21 32 16 32 13.500"/></g>`).join("");
+  return `<svg class="flw" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="g${id}" cx="32" cy="32" r="27" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e48a95"/><stop offset=".55" stop-color="#f3b3b9"/><stop offset="1" stop-color="#fce3e1"/></radialGradient></defs><g fill="url(#g${id})" stroke="#d6838d" stroke-width=".9" stroke-linejoin="round">${pet}</g><circle cx="32" cy="32" r="12.500" fill="#fbf1d6" stroke="#caa04e" stroke-width="1.600"/><path d="${flecha}" fill="none" stroke="#a9762a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+$("#nav").innerHTML =
+  `<button type="button" id="prev" aria-label="Página anterior">${flor("p","M34.500 26 28.500 32l6 6")}</button>`+
+  `<button type="button" id="next" aria-label="Página siguiente">${flor("n","M29.500 26 35.500 32l-6 6")}</button>`;
+const prev = $("#prev"), next = $("#next");
+
+/* ===== qué páginas hay en cada momento ===== */
+const page = k => document.querySelector(`[data-k="${k}"]`);
+let terminado = false, cur = 0;           // cur = índice de "hoja" (escritorio: 2 páginas; móvil: 1)
+
+function asiste(){ return (f.asiste.value || ""); }
+function conAcomp(){ return $("#nAcomp").value === "1"; }
+
+function secuencia(){
+  if(terminado) return ["gracias"];
+  const s = ["intro","datos"];
+  if(asiste()==="Sí"){ s.push("tu"); if(conAcomp()) s.push("acomp"); s.push("contacto"); }
+  s.push("final");
+  return s;
+}
+function porHoja(){ return mq.matches ? 2 : 1; }
+
+function render(){
+  const seq = secuencia(), per = porHoja();
+  const total = Math.ceil(seq.length/per);
+  if(cur > total-1) cur = total-1;
+  const mostrar = seq.slice(cur*per, cur*per+per);
+  [...$("#slotL").children, ...$("#slotR").children].forEach(n=>bin.appendChild(n));
+  mostrar.forEach((k,i)=>{
+    const p = page(k);
+    p.dataset.lado = per===2 ? (i===0 ? "l" : "r") : ((seq.indexOf(k)%2) ? "r" : "l");
+    (i===0 ? $("#slotL") : $("#slotR")).appendChild(p);
+  });
+  prev.classList.toggle("oculto", terminado || cur===0);
+  next.classList.toggle("oculto", terminado || cur>=total-1);
+  $("#nav").style.display = terminado ? "none" : "";
+}
+mq.addEventListener("change", render);
+
+/* ===== validación ===== */
+function validaPagina(k){
+  const p = page(k);
+  if(k==="datos"){
+    if(!$("#nombre").value.trim()) return ["Escribe tu nombre y apellidos.", $("#nombre")];
+    if(!asiste()) return ["Dinos si podrás venir.", null];
+  }
+  if(k==="tu"){
+    if(!p.querySelector(".menu").value) return ["Elige tu menú.", p.querySelector(".menu")];
+    if(!p.querySelector(".bus").value)  return ["Elige tu opción de autobús.", p.querySelector(".bus")];
+  }
+  if(k==="acomp"){
+    if(!p.querySelector(".nom").value.trim()) return ["Falta el nombre de tu acompañante.", p.querySelector(".nom")];
+    if(!p.querySelector(".menu").value) return ["Elige el menú de tu acompañante.", p.querySelector(".menu")];
+    if(!p.querySelector(".bus").value)  return ["Elige el autobús de tu acompañante.", p.querySelector(".bus")];
+  }
+  return null;
+}
+function validaHoja(){
+  const seq = secuencia(), per = porHoja();
+  for(const k of seq.slice(cur*per, cur*per+per)){ const e = validaPagina(k); if(e) return e; }
+  return null;
+}
+function aviso(e){ err.textContent = e ? e[0] : ""; if(e && e[1]) e[1].focus({preventScroll:false}); }
+
+next.addEventListener("click", ()=>{ const e = validaHoja(); aviso(e); if(e) return; cur++; render(); });
+prev.addEventListener("click", ()=>{ aviso(null); cur--; render(); });
+f.addEventListener("change", e=>{ err.textContent=""; if(e.target.name==="asiste" || e.target.id==="nAcomp") render(); });
+
+/* ===== envío ===== */
+f.addEventListener("submit", e=>{ e.preventDefault(); enviar(); });
+$("#btn").addEventListener("click", enviar);
+async function enviar(){
+  err.textContent = "";
+  if(f.web.value) return;                                         // anti-spam
+  for(const k of ["datos","tu","acomp"]){
+    if(k==="tu" && asiste()!=="Sí") continue;
+    if(k==="acomp" && !(asiste()==="Sí" && conAcomp())) continue;
+    const v = validaPagina(k);
+    if(v){ const seq = secuencia(); cur = Math.floor(seq.indexOf(k)/porHoja()); render(); aviso(v); return; }
+  }
+  const nombre = $("#nombre").value.trim(), as = asiste();
+  const personas = [];
+  const fila = (p, rol, nom) => ({ nombre:nom, rol, menu:p.querySelector(".menu").value, alergias:p.querySelector(".alerg").value.trim(), bus:p.querySelector(".bus").value });
+  if(as==="Sí"){
+    personas.push(fila(page("tu"), "Invitado", nombre));
+    if(conAcomp()) personas.push(fila(page("acomp"), "Acompañante", page("acomp").querySelector(".nom").value.trim()));
+  } else personas.push({nombre, rol:"Invitado", menu:"", alergias:"", bus:""});
+
+  const payload = { nombre, asiste:as, tel:$("#tel").value.trim(), email:$("#email").value.trim(),
+    cancion:$("#cancion").value.trim(), mensaje:$("#mensaje").value.trim(), personas };
+  const btn = $("#btn"); btn.disabled = true; btn.textContent = "Enviando…";
+  try{
+    if(ENDPOINT){
+      await fetch(ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
+    }
+  }catch(x){
+    btn.disabled = false; btn.textContent = "Enviar respuesta";
+    err.textContent = "No se ha podido enviar. Revisa tu conexión e inténtalo de nuevo.";
+    return;
+  }
+  const pila = nombre.split(" ")[0];
+  $("#okTitulo").textContent = as==="Sí" ? "¡Gracias, "+pila+"!" : "Gracias, "+pila;
+  $("#okTexto").textContent = as==="Sí"
+    ? "Hemos recibido tu confirmación. ¡Qué ilusión celebrarlo contigo!"
+    : "Te echaremos mucho de menos, pero nos hace ilusión que nos lo hayas dicho.";
+  if(!ENDPOINT) $("#prueba").hidden = false;
+  terminado = true; cur = 0; render();
+}
+
+render();
+</script>
+</body>
+</html>
