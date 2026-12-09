@@ -86,27 +86,14 @@
   .gracias .filete{font-size:20px}
   .prueba{font-size:14px !important; color:#9b2c2c; font-style:italic}
 
-  /* ===== MÓVIL EN VERTICAL: las 2 hojas del libro, una sobre otra, con la tapa rosa ===== */
-  @media (max-width:899px) and (max-aspect-ratio:1/1), (max-width:559px){
-    body{display:block; padding:8px 0 14px} form{display:block}
-    .libro{
-      --u:11.4px; aspect-ratio:auto; width:min(calc(100% - 10px),540px); margin:0 auto; background:linear-gradient(135deg,#e0a4a9,#c98189 60%,#d99298);
-      border-radius:18px; padding:9px 5px; box-shadow:0 10px 24px rgba(90,50,45,.4), inset 0 0 0 2px rgba(255,235,220,.35);
-      container-type:inline-size; display:flex; flex-direction:column;
-    }
-    .pagina{position:relative; left:auto !important; top:auto; width:100%; height:auto; justify-content:flex-start; gap:12px;
-      border:solid transparent; border-width:70px 48px 80px 48px; padding:0;
-      border-image:url("pag_flores.webp") 190 220 330 215 fill / 70px 48px 80px 48px stretch;
-    }
-    #pL{padding-top:16px; border-width:calc(150/661*100cqw) calc(92/661*100cqw) calc(560/661*100cqw) calc(92/661*100cqw);
-        border-image:url("pagina_izq.webp") 150 40 560 40 fill / calc(150/661*100cqw) calc(92/661*100cqw) calc(560/661*100cqw) calc(92/661*100cqw) stretch}
-    #pL::after,#pR::before{content:""; position:absolute; left:-48px; right:-48px; height:46px; pointer-events:none}
-    #pL::after{bottom:calc(-560/661*100cqw); background:linear-gradient(0deg,rgba(80,45,25,.38),transparent)}
-    #pR::before{top:-70px; background:linear-gradient(180deg,rgba(80,45,25,.38),transparent)}
-    .castillo,.castillo.off{display:block; flex:0 0 150px !important; margin-top:4px}
-    .enviar{width:100%}
-    .nombres{font-size:32px}
-    .volver{display:inline-block}
+  /* ===== MÓVIL EN VERTICAL: el libro abierto se muestra girado 90º (se gira el móvil, igual que la invitación) ===== */
+  @media (max-aspect-ratio:1/1) and (max-width:700px){
+    html,body{height:100%; overflow:hidden}
+    body{display:block; padding:0; min-height:0}
+    form{position:fixed; left:50%; top:50%; width:100vh; width:100dvh; height:100vw; margin:-50vw 0 0 -50vh; margin-left:calc(-50dvh); rotate:90deg; padding:4px; justify-content:center}
+    .libro{width:min(99%,calc((100vw - 34px)*1.541))}
+    .volver{margin-top:2px; font-size:13px}
+    .gracias{width:min(92%,620px); min-height:0; height:calc(100vw - 40px)}
   }
 
   /* móvil girado (poca altura): el libro usa toda la pantalla */
@@ -116,14 +103,6 @@
     .volver{margin-top:2px; font-size:13px}
   }
 
-  #rot{display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;background:rgba(74,44,40,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:24px}
-  #rot.on{display:flex}
-  .rotcard{background:#f6ecd8;border-radius:18px;padding:26px 22px 20px;max-width:300px;text-align:center;box-shadow:0 18px 50px rgba(40,20,15,.5),0 0 0 2px rgba(181,135,57,.6)}
-  .rotcard svg{width:84px;height:84px;display:block;margin:0 auto 10px}
-  .rotcard .ph{transform-origin:32px 28px;animation:rotph 2.6s ease-in-out infinite}
-  @keyframes rotph{0%,15%{transform:rotate(0)}55%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
-  .rotcard p{margin:0 0 14px;font-size:19px;line-height:1.3;font-weight:600;color:#6b4a2b}
-  #rotx{font:inherit;font-size:15px;font-weight:700;color:#6b4a2b;background:none;border:0;border-bottom:1px solid #b58739;padding:2px 0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -204,24 +183,10 @@
     </div>
   </div>
 
-  <div id="rot" role="dialog" aria-label="Gira el móvil">
-    <div class="rotcard">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#b58739" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect class="ph" x="22" y="10" width="20" height="36" rx="4"/><path d="M12 44c0 8 7 14 16 14M24 58l-6-1 2-6M52 20c0-8-7-14-16-14M40 6l6 1-2 6"/></g></svg>
-      <p>Gira el móvil para ver el libro abierto</p>
-      <button type="button" id="rotx">Continuar en vertical</button>
-    </div>
-  </div>
   <a class="volver" href="./">← Volver a la invitación</a>
 </form>
 
 <script>
-(function(){
-  const rot=document.getElementById("rot"), mq=matchMedia("(max-aspect-ratio: 1/1) and (max-width: 700px)");
-  let cerrado=false;
-  function ver(){ rot.classList.toggle("on", mq.matches && !cerrado); }
-  document.getElementById("rotx").addEventListener("click",()=>{cerrado=true;ver();});
-  (mq.addEventListener?mq.addEventListener("change",ver):mq.addListener(ver)); ver();
-})();
 /* 1) Pega aquí la dirección de tu Google Apps Script (termina en /exec).  */
 const ENDPOINT = "";
 
