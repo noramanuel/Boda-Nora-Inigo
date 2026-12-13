@@ -215,7 +215,7 @@ function conAcomp(){ return $("#nAcomp").value === "1"; }
 
 /* las preguntas que no tocan se ocultan; las demás siguen en las mismas 2 hojas */
 /* todas las preguntas están siempre a la vista, en las 2 hojas */
-function actualiza(){}
+function actualiza(){ $("#bAcomp").hidden = !conAcomp(); }
 f.addEventListener("change", ()=>{ err.textContent=""; actualiza(); });
 f.addEventListener("input", e=>{ e.target.classList.remove("invalido"); });
 
